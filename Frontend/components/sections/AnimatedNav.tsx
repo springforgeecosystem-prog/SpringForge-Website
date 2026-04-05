@@ -129,6 +129,12 @@ export default function AnimatedNav() {
           >
             About
           </Link>
+          <Link
+            href="/pricing"
+            className="rounded-lg border border-dark-border px-4 py-2 text-sm font-medium text-content-secondary transition hover:border-accent hover:text-accent"
+          >
+            Pricing
+          </Link>
           {user ? (
             <>
               <span className="rounded-lg border border-dark-border px-4 py-2 text-sm font-medium text-content-secondary">

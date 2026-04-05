@@ -106,6 +106,20 @@ export class DatabaseService implements OnModuleInit {
         version     VARCHAR(50),
         downloaded_at TIMESTAMPTZ DEFAULT NOW()
       );
+
+      CREATE TABLE IF NOT EXISTS subscriptions (
+        id                 SERIAL PRIMARY KEY,
+        user_id            INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        tier               VARCHAR(20) NOT NULL DEFAULT 'COMMUNITY',
+        stripe_customer_id VARCHAR(255),
+        stripe_price_id    VARCHAR(255),
+        expires_at         TIMESTAMPTZ,
+        requests_used      INTEGER NOT NULL DEFAULT 0,
+        usage_reset_at     TIMESTAMPTZ NOT NULL DEFAULT
+                             (date_trunc('month', NOW()) + INTERVAL '1 month'),
+        created_at         TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        UNIQUE(user_id)
+      );
     `);
     this.logger.log('Database schema ready');
   }
